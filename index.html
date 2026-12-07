@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps Insider - Happy Anniversary</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:radial-gradient(ellipse at 50% 40%,#172b61,#080d24 55%,#02040d);
+}
+
+#stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:
+  radial-gradient(2px 2px at 20% 20%,white,transparent),
+  radial-gradient(2px 2px at 70% 35%,#73eaff,transparent),
+  radial-gradient(2px 2px at 40% 75%,white,transparent),
+  radial-gradient(2px 2px at 90% 80%,#ffe59b,transparent);
+  background-size:180px 180px;
+  animation:stars 25s linear infinite;
+}
+@keyframes stars{to{transform:translateY(-180px)}}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+
+.container{
+  position:relative;
+  z-index:2;
+  max-width:1100px;
+  margin:auto;
+  padding:35px 18px 55px;
+  text-align:center;
+}
+
+.tag{
+  color:#68eaff;
+  font-size:13px;
+  letter-spacing:6px;
+  text-shadow:0 0 15px #00cfff;
+  animation:blink 2s infinite;
+}
+@keyframes blink{50%{opacity:.45}}
+
+h1{
+  margin-top:20px;
+  font-size:clamp(35px,7vw,76px);
+  font-weight:900;
+  letter-spacing:3px;
+  background:linear-gradient(90deg,#fff,#6ceaff,#d49aff,#ffe49b,#fff);
+  background-size:300%;
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:gradient 6s linear infinite;
+  filter:drop-shadow(0 0 15px #3cbbff55);
+}
+@keyframes gradient{to{background-position:300%}}
+
+.subtitle{
+  margin-top:12px;
+  color:#a9d8ff;
+  letter-spacing:5px;
+  font-size:13px;
+}
+
+.stage{
+  position:relative;
+  height:350px;
+  max-width:700px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  perspective:900px;
+}
+
+/* Illustrated planet with 3D lighting */
+.planet{
+  position:relative;
+  width:170px;
+  height:170px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 28% 22%,#fff5c2 0%,#ffcb6b 9%,#ff913d 28%,#a83d91 62%,#252c80 100%);
+  box-shadow:
+    inset -22px -17px 35px #080a36,
+    inset 8px 8px 18px #fff8b5,
+    0 0 30px #ffac50,
+    0 0 90px #9b54ff;
+  animation:planetFloat 4s ease-in-out infinite,planetTurn 12s linear infinite;
+}
+
+.planet:before{
+  content:"";
+  position:absolute;
+  width:260px;
+  height:75px;
+  border:6px solid #72eaff;
+  border-left-color:#d39aff;
+  border-right-color:#ffd77c;
+  border-radius:50%;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%) rotate(-22deg) rotateX(65deg);
+  box-shadow:0 0 20px #55ddff,inset 0 0 15px #55ddff;
+}
+
+.planet:after{
+  content:"✦";
+  position:absolute;
+  top:48px;left:68px;
+  color:#fff;
+  font-size:36px;
+  text-shadow:0 0 20px white;
+}
+
+@keyframes planetFloat{
+  50%{translate:0 -22px}
+}
+@keyframes planetTurn{
+  to{filter:hue-rotate(360deg)}
+}
+
+/* Floating illustrated objects */
+.object{
+  position:absolute;
+  font-size:65px;
+  filter:drop-shadow(8px 12px 8px #0009) drop-shadow(0 0 14px #60dfff88);
+  animation:float 4s ease-in-out infinite;
+}
+.rocket{left:12%;top:45px;transform:rotate(-30deg)}
+.gift{right:12%;bottom:40px;animation-delay:1s}
+.star{right:15%;top:30px;font-size:43px;animation-delay:1.5s}
+.heart{left:15%;bottom:40px;font-size:48px;animation-delay:2s}
+
+@keyframes float{
+  0%,100%{translate:0 0;rotate:-5deg}
+  50%{translate:0 -25px;rotate:8deg}
+}
+
+.card{
+  max-width:820px;
+  margin:0 auto;
+  padding:32px 20px;
+  border:1px solid #60dfff88;
+  border-radius:25px;
+  background:linear-gradient(135deg,#123d6a99,#522c8299);
+  box-shadow:0 0 35px #16bfff33,inset 0 0 25px #ffffff12;
+  backdrop-filter:blur(12px);
+}
+
+.card h2{
+  font-size:clamp(30px,5vw,52px);
+  color:#ffdc82;
+  text-shadow:0 0 20px #ff9d36;
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow{to{text-shadow:0 0 35px #ffbd53,0 0 55px #ff8a38}}
+
+.card p{
+  margin-top:20px;
+  color:#d6eaff;
+  font-size:18px;
+  line-height:1.8;
+}
+
+.names{
+  margin-top:22px;
+  color:#75efff;
+  font-size:clamp(24px,4vw,38px);
+  line-height:1.5;
+  text-shadow:0 0 18px #00cfff;
+  font-weight:bold;
+}
+
+.pills{
+  display:flex;
+  justify-content:center;
+  gap:13px;
+  flex-wrap:wrap;
+  margin:30px auto;
+}
+.pills span{
+  padding:12px 18px;
+  border:1px solid #63ddff88;
+  border-radius:30px;
+  background:#16345c99;
+  color:#b9f6ff;
+  box-shadow:0 0 15px #00cfff33;
+  animation:float 4s infinite;
+}
+
+button{
+  padding:16px 30px;
+  border:0;
+  border-radius:40px;
+  background:linear-gradient(90deg,#ffe58b,#62eaff,#d6a0ff);
+  color:#10152b;
+  font-size:16px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 0 28px #5bdfff99;
+  transition:.3s;
+}
+button:hover{transform:scale(1.1);box-shadow:0 0 45px white}
+
+.footer{
+  margin-top:35px;
+  color:#8caed8;
+  font-size:12px;
+  letter-spacing:3px;
+  line-height:2;
+}
+
+@media(max-width:600px){
+  .stage{height:300px}
+  .planet{width:130px;height:130px}
+  .planet:before{width:205px}
+  .object{font-size:43px}
+  .rocket{left:3%}
+  .gift{right:3%}
+}
+</style>
+</head>
+
+<body>
+<div id="stars"></div>
+<canvas id="fx"></canvas>
+
+<main class="container">
+
+  <div class="tag">✦ SPECIAL CELEBRATION TRANSMISSION ✦</div>
+
+  <h1>DEVOPS INSIDER</h1>
+  <div class="subtitle">FAMILY • FRIENDSHIP • TOGETHERNESS</div>
+
+  <section class="stage">
+    <div class="object rocket">🚀</div>
+    <div class="object star">🌟</div>
+    <div class="planet"></div>
+    <div class="object gift">🎁</div>
+    <div class="object heart">💖</div>
+  </section>
+
+  <section class="card">
+    <h2>HAPPY ANNIVERSARY! 🎉</h2>
+
+    <p>
+      A special celebration for an amazing journey!
+      <br>
+      May your life always shine with happiness,
+      success, love and beautiful memories.
+      <br>
+      Keep inspiring, keep smiling and keep shining!
+    </p>
+
+    <div class="names">
+      Best Wishes ❤️<br>
+      Ashish Sir &amp; Aman Sir
+    </div>
+  </section>
+
+  <div class="pills">
+    <span>🚀 INNOVATION</span>
+    <span>💙 TEAM SPIRIT</span>
+    <span>⚡ DEVOPS POWER</span>
+    <span>🌟 CELEBRATION</span>
+  </div>
+
+  <button onclick="celebrate()">🎆 LAUNCH FIREWORKS 🎆</button>
+
+  <div class="footer">
+    SYSTEM STATUS: CELEBRATION ACTIVATED
+    <br>
+    MADE WITH ❤️ BY DEVOPS INSIDER FAMILY
+  </div>
+
+</main>
+
+<script>
+const canvas=document.getElementById("fx");
+const ctx=canvas.getContext("2d");
+let W,H,particles=[];
+
+function resize(){
+  W=canvas.width=innerWidth;
+  H=canvas.height=innerHeight;
+}
+addEventListener("resize",resize);
+resize();
+
+function burst(x,y){
+  const colors=["#ffe17a","#63eaff","#ff79d1","#ffffff","#ae91ff"];
+  for(let i=0;i<100;i++){
+    const a=Math.random()*Math.PI*2;
+    const speed=2+Math.random()*7;
+    particles.push({
+      x,y,
+      vx:Math.cos(a)*speed,
+      vy:Math.sin(a)*speed,
+      life:90,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      size:2+Math.random()*3
+    });
+  }
+}
+
+function animate(){
+  ctx.clearRect(0,0,W,H);
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.vy+=0.035;
+    p.life--;
+    ctx.globalAlpha=Math.max(0,p.life/90);
+    ctx.fillStyle=p.color;
+    ctx.shadowBlur=15;
+    ctx.shadowColor=p.color;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fill();
+    if(p.life<=0)particles.splice(i,1);
+  }
+  ctx.globalAlpha=1;
+  requestAnimationFrame(animate);
+}
+animate();
+
+function celebrate(){
+  for(let i=0;i<10;i++){
+    setTimeout(()=>{
+      burst(Math.random()*W,Math.random()*H*.65);
+    },i*200);
+  }
+}
+
+setInterval(()=>{
+  burst(Math.random()*W,100+Math.random()*H*.4);
+},2600);
+</script>
+</body>
+</html>
